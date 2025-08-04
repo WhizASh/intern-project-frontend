@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { ButtonWarning } from "./ButtonWarning";
 import { Description } from "./Description";
 import { LabeledButton } from "./LabeledButton";
-import { LabeledInput } from "./LabeledInput";
 import SpotlightCard from "./SpotlightCard";
 import { Title } from "./Title";
 

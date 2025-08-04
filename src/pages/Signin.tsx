@@ -36,7 +36,7 @@ export  function Signin(){
                     lastname:"",
                     isAdmin:true
                 },{
-                    validateStatus: function (status) {
+                    validateStatus: function () {
                         return true; // Accept all HTTP status codes as "valid"
                     }
                 })
