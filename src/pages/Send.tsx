@@ -43,7 +43,7 @@ export  function Send(){
                         lastname,
                         type
                     },{
-                        validateStatus: function (status) {
+                        validateStatus: function () {
                         return true; // Accept all HTTP status codes as "valid"
                     }
                     })
