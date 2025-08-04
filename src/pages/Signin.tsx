@@ -29,7 +29,7 @@ export  function Signin(){
             setPassword(e.target.value);
         }} label="Password" placeholder=""/>
             <LabeledButton onclick={async ()=>{
-                let response = await axios.post("http://localhost:3000/api/v1/admin/signin",{
+                let response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/signin`,{
                     username:username,
                     password:password,
                     firstname:"",
@@ -50,7 +50,7 @@ export  function Signin(){
                     toast(response.data.msg)
                 }
             }} label="Sign in"/>
-            <ButtonWarning label="Don't have a Account ? Sign up"/>
+            <ButtonWarning label="Don't have a Account ? Sign up" link="/admin/signup"/>
         </div>
         </div>
     </SpotlightCard>

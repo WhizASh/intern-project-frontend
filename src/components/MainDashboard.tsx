@@ -10,7 +10,7 @@ export function MainDashboard({fname}:{fname:string}){
 
     const [users,setUsers] = useState([])
     useEffect(()=>{
-        axios.get("http://localhost:3000/api/v1/form/applicants",{
+        axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/v1/form/applicants`,{
             headers:{
                 Authorization:localStorage.getItem("Authorization")
             }

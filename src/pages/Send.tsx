@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import SpotlightCard from "../components/SpotlightCard";
 import { Title } from "../components/Title";
 import { useState } from "react";
@@ -13,7 +12,7 @@ export  function Send(){
     const [lastname,setLastname] = useState("");
     const [type,setType] = useState("");
 
-
+    console.log(import.meta.env.VITE_BACKEND_URL)
     
     
     return <div className="">
@@ -39,10 +38,14 @@ export  function Send(){
             <ApplicationDropdown onChange={(e) =>{setType(e.target.value)}} />
             <div className="flex  items-center mb-2 ml-4 mr-4">
                 <button onClick={async ()=>{
-                    let res = await axios.post("http://localhost:3000/api/v1/form/add",{
+                    let res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/v1/form/add`,{
                         firstname,
                         lastname,
                         type
+                    },{
+                        validateStatus: function (status) {
+                        return true; // Accept all HTTP status codes as "valid"
+                    }
                     })
                     if(res){
                         toast("Application sent successfully")

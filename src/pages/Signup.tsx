@@ -35,7 +35,7 @@ export function Signup(){
         }} label="Password" placeholder=""/>
         <LabeledButton onclick={async ()=>{
             console.log(username,firstName,lastName,password)
-            let response = await axios.post("http://localhost:3000/api/v1/admin/signup",{
+            let response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/signup`,{
                 username:username,
                 password:password,
                 firstname:firstName,
@@ -47,7 +47,7 @@ export function Signup(){
                 navigate("/signin");
             }
         }} label="Sign up"/>
-        <ButtonWarning label="Already Have an Account ? Login" />
+        <ButtonWarning label="Already Have an Account ? Login" link="/admin/signin"/>
         </div>
     </div>
     </SpotlightCard>

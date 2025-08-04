@@ -19,7 +19,7 @@ export function Error(){
         </div>
         
         <Title label="Error Not logged in Please Sign in AS admin "/>
-        <ButtonWarning label="Continue to Signin"/>
+        <ButtonWarning label="Continue to Signin" link="/admin/signin"/>
         <LabeledButton label="Signin" onclick={()=>navigate("/admin/signin")}/>
         
 

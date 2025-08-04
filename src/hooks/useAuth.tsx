@@ -7,7 +7,7 @@ export function useAuth(){
     const [user,setUser] = useState({})
 
     useEffect(()=>{
-    axios.get("http://localhost:3000/api/v1/admin/user-detail",{
+    axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/user-detail`,{
       headers:{
         Authorization:localStorage.getItem("Authorization")
       }
